@@ -115,7 +115,7 @@ automation:
         Agents were given the formal-conjectures statement and the paper of Horák, He and Trotter. The setup, the low-degree step and each girth case were proved as separate files; the orchestrating session merged them into one module and re-ran the gate on the result.
   spend_usd: "subscription-based (Claude Max); not tracked per project"
   notes: >-
-    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of the statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author did not separately audit the statement by hand. No human wrote Lean code. The informal argument is that of Horák, He and Trotter, except at the two steps where the proof takes a different route.
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of the statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author reviewed the proof repository and the verification results but did not audit the statements line by line by hand. No human wrote Lean code. The informal argument is that of Horák, He and Trotter, except at the two steps where the proof takes a different route.
 
 fidelity:
   divergences: >-
