@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 149: sq(G) ≤ 10 when Δ(G) ≤ 3 (Andersen 1992; Horák, He, Trotter 1993)"
+  description: >-
+    Erdős Problem 149 (Erdős and Nešetřil) asks whether every finite graph of maximum degree Δ
+    has strong chromatic index at most (5/4)Δ². This formalization proves the case Δ ≤ 3, due
+    independently to Andersen (1992) and to Horák, He and Trotter (1993): every finite graph of
+    maximum degree at most 3 has a strong edge colouring with 10 colours. The statement is a
+    verbatim copy of erdos_149.variants.max_degree_le_three in formal-conjectures.
+  authors:
+    - "Jingze Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jingze Liu"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "Induced matchings in cubic graphs"
+    authors:
+      - "P. Horák"
+      - "Q. He"
+      - "W. T. Trotter"
+    id: "Journal of Graph Theory 17 (1993), 151-160"
+    type: "article"
+    location: "Journal of Graph Theory 17 (1993), 151-160"
+    relationship: "formalizes"
+    note: >-
+      The argument formalized here: Lemma 1 (a vertex of degree at most 2) and the proof of the
+      Theorem (a shortest cycle with its pendant edges, case analysis on the girth, Hall's
+      theorem). At two steps the original argument does not go through as written, so the
+      proof here takes a different route there.
+    author_endorsement: "not-contacted"
+  - title: "The strong chromatic index of a cubic graph is at most 10"
+    authors:
+      - "L. D. Andersen"
+    id: "Discrete Mathematics 108 (1992), 231-252"
+    type: "article"
+    location: "Discrete Mathematics 108 (1992), 231-252"
+    relationship: "background"
+    note: "The same theorem, proved independently; not used for the Lean proof."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #149"
+    authors:
+      - "T. F. Bloom"
+    id: "https://www.erdosproblems.com/149"
+    type: "web post"
+    relationship: "background"
+    note: "Problem statement and history; lists the case Δ = 3."
+    author_endorsement: "n/a"
+  - title: "formal-conjectures: FormalConjectures/ErdosProblems/149.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjectures/ErdosProblems/149.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      Source of the formal statement, copied verbatim into Challenge.lean, and (via
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/StrongEdgeColouring.lean) of the
+      definitions and two lemmas (Apache-2.0). At this commit
+      erdos_149.variants.max_degree_le_three is stated with sorry.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/2f1f804acce28d6c430e00a73952c17a2135fc7a/proofs/opg-strong-edge-colouring-conjecture.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (lefttosolve2/open-math-agents, December 2026) of the same theorem in its own
+      wording (strong edge colouring with the conjectured bound for maximum degree 2 or 3), not
+      the formal-conjectures declaration. Found after our proof was written. No code is shared.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/2f1f804acce28d6c430e00a73952c17a2135fc7a/proofs/opg-strong-edge-colouring-conjecture.R2.H2.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (lefttosolve2/open-math-agents, December 2026) that a graph with all degrees 0
+      or 3 has a strong edge colouring with 10 colours, following Horák, He and Trotter. Found
+      after our proof was written. No code is shared.
+
+status:
+  scope: >-
+    Proves exactly the formal-conjectures statement erdos_149.variants.max_degree_le_three
+    (G.maxDegree ≤ 3 → G.strongChromaticIndex ≤ 10) at the pinned commit. The other statements
+    of the file (erdos_149, hjk22) are not part of this repository. Neither the result nor its
+    Lean proof is new: lefttosolve2/open-math-agents has earlier Lean proofs in its own wording
+    (see related_formalizations).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agents (Claude Opus 5.5) wrote all Lean code in this repository.
+        A deterministic gate script accepted each proof file only if `lake env lean`
+        returned 0 against formal-conjectures commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a, the file contained no sorry,
+        admit, native_decide, axiom or meta-programming, `#print axioms` was a subset of
+        propext, Classical.choice and Quot.sound, and
+        `example : type_of% <formal-conjectures statement> := <our proof>` elaborated.
+        An orchestrating Claude Code session re-ran the gate independently.
+      cost:
+        wall_time: "about one day of agent sessions (2026-12-22)"
+        spend_usd: "subscription-based (Claude Max); not tracked per project"
+        hardware: "local machine (WSL2 on Windows, CPU only)"
+      prompting_notes: >-
+        Agents were given the formal-conjectures statement and the paper of Horák, He and Trotter. The setup, the low-degree step and each girth case were proved as separate files; the orchestrating session merged them into one module and re-ran the gate on the result.
+  spend_usd: "subscription-based (Claude Max); not tracked per project"
+  notes: >-
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of the statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author did not separately audit the statement by hand. No human wrote Lean code. The informal argument is that of Horák, He and Trotter, except at the two steps where the proof takes a different route.
+
+fidelity:
+  divergences: >-
+    None known. The definitions and statement in Challenge.lean are verbatim copies of
+    formal-conjectures at commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a; scripts/check_defs_text.py
+    checks this character for character, and scripts/check_upstream.py compiles the proof
+    against that commit and checks the statement with type_of%. As upstream,
+    strongChromaticIndex is the infimum in ℕ of the numbers of colours of strong edge
+    colourings.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Jingze Liu (submitter; statement machine-checked against formal-conjectures, not separately audited by hand)"
+  notes: >-
+    Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
+    mathematical argument was not reviewed by an independent human expert.
+
+alignment:
+  namespace: "Erdos149"
+  statements:
+    - source: "Andersen 1992; Horák, He and Trotter 1993 (formal-conjectures erdos_149.variants.max_degree_le_three)"
+      lean: "Erdos149.erdos_149.variants.max_degree_le_three"
+      module: "Solution"
+      status: "proved"
+      note: "Every finite graph of maximum degree at most 3 has strong chromatic index at most 10."
+
+acknowledgements: >-
+  Mathlib; formal-conjectures (statement, definitions and two lemmas, Apache-2.0); Lean's
+  Comparator; L. D. Andersen and P. Horák, Q. He, W. T. Trotter for the mathematics.

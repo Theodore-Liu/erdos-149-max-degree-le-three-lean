@@ -1,0 +1,25 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "commit": "f7c94ead8e854bbbda427bf4d1238d3a6074a66a",
+  "lib": "Erdos149MaxDegreeLeThreeLean",
+  "defs_module": "Erdos149MaxDegreeLeThreeLean.Defs",
+  "defs_upstream_files": [
+    "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/StrongEdgeColouring.lean"
+  ],
+  "statement": {
+    "name": "erdos_149.variants.max_degree_le_three",
+    "file": "FormalConjectures/ErdosProblems/149.lean"
+  },
+  "upstream_module": "FormalConjectures.ErdosProblems.«149»",
+  "drop_imports": ["Erdos149MaxDegreeLeThreeLean.FCApi"],
+  "modules": [
+    "Basic"
+  ],
+  "append": [
+    "example : type_of% @Erdos149.erdos_149.variants.max_degree_le_three := @Erdos149Proof.erdos_149_variants_max_degree_le_three",
+    "#print axioms Erdos149Proof.erdos_149_variants_max_degree_le_three"
+  ],
+  "axioms_of": [
+    "Erdos149Proof.erdos_149_variants_max_degree_le_three"
+  ]
+}

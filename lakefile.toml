@@ -1,0 +1,19 @@
+name = "Erdos149MaxDegreeLeThreeLean"
+version = "0.1.0"
+defaultTargets = ["Erdos149MaxDegreeLeThreeLean", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos149MaxDegreeLeThreeLean"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
