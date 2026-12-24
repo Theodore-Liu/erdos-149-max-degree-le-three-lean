@@ -35,8 +35,8 @@ sources:
     note: >-
       The argument formalized here: Lemma 1 (a vertex of degree at most 2) and the proof of the
       Theorem (a shortest cycle with its pendant edges, case analysis on the girth, Hall's
-      theorem). At two steps the original argument does not go through as written, so the
-      proof here takes a different route there.
+      theorem). At two steps (Lemma 2 case (5b), Subcase 4a) the proof here takes a different
+      route from the paper.
     author_endorsement: "not-contacted"
   - title: "The strong chromatic index of a cubic graph is at most 10"
     authors:

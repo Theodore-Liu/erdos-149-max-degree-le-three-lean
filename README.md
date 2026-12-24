@@ -25,8 +25,8 @@ degree 1 or 2 is handled by their Lemma 1 (`step_lowdeg`); otherwise the graph i
 non-isolated vertices, the edges outside a shortest cycle and its pendant edges are coloured by
 induction, and the cycle and pendant edges are coloured by their case analysis on the girth
 (`n = 3, 4, 5, 6, ≥ 7`, `cubic_case`), with Hall's theorem for the systems of distinct
-representatives. At two steps the original argument does not go through as written, so our proof
-takes a different route there.
+representatives. At two steps (Lemma 2 case (5b), and Subcase 4a) our proof takes a different
+route from the paper; see the comment before `core_colouring` in `Basic.lean`.
 
 The proof uses no `native_decide` and only the axioms `propext`, `Classical.choice`,
 `Quot.sound`.
