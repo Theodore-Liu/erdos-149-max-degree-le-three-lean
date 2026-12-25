@@ -36,13 +36,14 @@ The proof uses no `native_decide` and only the axioms `propext`, `Classical.choi
 Our proof was developed independently; we found afterwards that others had already formalized
 this result in Lean, in their own wording. No code is shared.
 
-- [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) (by 2026-12-08):
-  two proofs of the theorem for its own statement of the strong edge colouring conjecture (Open
-  Problem Garden), not the formal-conjectures declaration:
+- [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) (by 2026-12-08),
+  for its own statement of the strong edge colouring conjecture (Open Problem Garden), not the
+  formal-conjectures declaration:
   [`opg-strong-edge-colouring-conjecture.R1.H1.lean`](https://github.com/lefttosolve2/open-math-agents/blob/2f1f804acce28d6c430e00a73952c17a2135fc7a/proofs/opg-strong-edge-colouring-conjecture.R1.H1.lean)
-  (maximum degree 2 or 3) and
+  proves the cases of maximum degree 2 and 3 (the reduction file proves Δ ≤ 1), citing Horák, He
+  and Trotter and Lužar, Mačajová, Soták and Švecová (arXiv:2410.01049);
   [`opg-strong-edge-colouring-conjecture.R2.H2.lean`](https://github.com/lefttosolve2/open-math-agents/blob/2f1f804acce28d6c430e00a73952c17a2135fc7a/proofs/opg-strong-edge-colouring-conjecture.R2.H2.lean)
-  (every vertex of degree 0 or 3). Both follow Horák, He and Trotter.
+  proves the cubic case (every vertex of degree 0 or 3), following Horák, He and Trotter.
 
 What this repository adds is narrow: a proof of `erdos_149.variants.max_degree_le_three` exactly as
 stated in formal-conjectures at the pinned commit `f7c94ead`, packaged for Palomar. Neither the

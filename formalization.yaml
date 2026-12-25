@@ -73,8 +73,9 @@ related_formalizations:
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/2f1f804acce28d6c430e00a73952c17a2135fc7a/proofs/opg-strong-edge-colouring-conjecture.R1.H1.lean"
     relationship: "independent"
     note: >-
-      Earlier Lean proof (lefttosolve2/open-math-agents, by 2026-12-08) of the same theorem in its own
-      wording (strong edge colouring with the conjectured bound for maximum degree 2 or 3), not
+      Earlier Lean proof (lefttosolve2/open-math-agents, by 2026-12-08) of the cases Δ = 2 and Δ = 3 in its
+      own wording (strong edge colouring with the conjectured bound; Δ ≤ 1 is proved in its
+      reduction file), citing Horák, He and Trotter and Lužar et al. (arXiv:2410.01049), not
       the formal-conjectures declaration. Found after our proof was written. No code is shared.
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/2f1f804acce28d6c430e00a73952c17a2135fc7a/proofs/opg-strong-edge-colouring-conjecture.R2.H2.lean"
     relationship: "independent"
